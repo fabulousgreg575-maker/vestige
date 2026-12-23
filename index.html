@@ -200,6 +200,74 @@ footer h4{color:#fff;font-size:14px;letter-spacing:.12em;text-transform:uppercas
   padding:14px 20px;border-radius:999px;box-shadow:0 14px 34px rgba(18,140,67,.45);min-height:52px;
   transition:transform var(--duration-quick) var(--ease-smooth-out),background var(--duration-quick) var(--ease-smooth-out)}
 .float-wa:hover{background:var(--wa-dark);transform:translateY(-3px) scale(1.02)}
+/* chat assistant */
+.float-wa{bottom:calc(86px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.chat-fab{position:fixed;right:18px;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:70;
+  display:inline-flex;align-items:center;gap:10px;background:var(--deep);color:#fff;border:0;font-weight:700;font-size:15px;
+  padding:15px 22px;border-radius:999px;min-height:56px;box-shadow:0 16px 38px rgba(7,61,42,.42);
+  transition:transform var(--duration-quick) var(--ease-smooth-out),background var(--duration-quick) var(--ease-smooth-out)}
+.chat-fab:hover{background:var(--deep-2);transform:translateY(-3px)}
+.chat-fab:active{transform:scale(.97)}
+.chat-fab .dot{position:absolute;top:1px;right:1px;width:15px;height:15px;border-radius:50%;background:var(--gold);border:3px solid #fff}
+.chat-panel{position:fixed;right:18px;bottom:calc(86px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:75;
+  width:min(402px,calc(100vw - 32px));height:min(648px,calc(100dvh - 112px));background:#fff;border:1px solid var(--line);
+  border-radius:26px;box-shadow:0 30px 80px rgba(7,61,42,.34);display:flex;flex-direction:column;overflow:hidden;
+  opacity:0;transform:translateY(22px) scale(.97);transform-origin:bottom right;pointer-events:none;visibility:hidden;
+  transition:opacity var(--duration-medium) var(--ease-smooth-out),transform var(--duration-medium) var(--ease-smooth-out),visibility 0s linear var(--duration-medium)}
+.chat-panel.open{opacity:1;transform:none;pointer-events:auto;visibility:visible;
+  transition:opacity var(--duration-medium) var(--ease-smooth-out),transform var(--duration-medium) var(--ease-smooth-out)}
+.chat-head{background:var(--deep);color:#fff;padding:18px 18px 16px;display:flex;align-items:center;gap:13px;flex:none}
+.chat-avatar{width:46px;height:46px;border-radius:15px;background:#0f6b3a;display:grid;place-items:center;flex:none}
+.chat-head h3{font-family:"Public Sans",sans-serif;font-size:17px;font-weight:800;letter-spacing:0}
+.chat-head p{margin:2px 0 0;font-size:13px;color:#cfe6d4;line-height:1.4}
+.chat-head .spacer{flex:1}
+.chat-icon-btn{width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.28);background:transparent;color:#fff;
+  display:grid;place-items:center;text-decoration:none;flex:none;transition:background var(--duration-quick) var(--ease-smooth-out),transform var(--duration-quick) var(--ease-smooth-out)}
+.chat-icon-btn:hover{background:rgba(255,255,255,.14);transform:translateY(-1px)}
+.chat-msgs{flex:1;overflow-y:auto;padding:20px 16px 8px;background:var(--bg-softer);display:flex;flex-direction:column;gap:14px;scroll-behavior:smooth}
+.msg-row{display:flex;gap:9px;align-items:flex-end;animation:msg-in var(--duration-fast) var(--ease-smooth-out)}
+.msg-row.me{justify-content:flex-end}
+@keyframes msg-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.msg-ava{width:30px;height:30px;border-radius:10px;background:var(--deep);display:grid;place-items:center;flex:none}
+.bubble{max-width:84%;padding:12px 15px;font-size:15px;line-height:1.52;border-radius:19px 19px 19px 6px;background:#fff;
+  border:1px solid var(--line);color:var(--ink);box-shadow:0 3px 12px rgba(10,56,40,.06);overflow-wrap:break-word}
+.bubble b{color:var(--deep)}
+.bubble ul{margin:8px 0 2px;padding:0;list-style:none;display:grid;gap:6px}
+.bubble li{display:flex;gap:9px}
+.bubble li::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--leaf);margin-top:8px}
+.msg-row.me .bubble{background:var(--deep);color:#fff;border-color:var(--deep);border-radius:19px 19px 6px 19px}
+.msg-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px}
+.msg-actions a,.msg-actions button{display:inline-flex;align-items:center;min-height:40px;padding:8px 15px;border-radius:999px;
+  font-size:13.5px;font-weight:700;text-decoration:none;border:1.5px solid var(--leaf);color:var(--leaf-dark);background:#fff;
+  transition:background var(--duration-quick) var(--ease-smooth-out),color var(--duration-quick) var(--ease-smooth-out),transform var(--duration-quick) var(--ease-smooth-out)}
+.msg-actions a.primary,.msg-actions button.primary{background:var(--wa);border-color:var(--wa);color:#fff}
+.msg-actions a:hover,.msg-actions button:hover{transform:translateY(-1px);background:var(--bg-soft)}
+.msg-actions a.primary:hover{background:var(--wa-dark)}
+.typing{display:inline-flex;gap:5px;padding:15px 17px}
+.typing i{width:8px;height:8px;border-radius:50%;background:var(--leaf);animation:typing-b 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes typing-b{0%,60%,100%{transform:none;opacity:.45}30%{transform:translateY(-5px);opacity:1}}
+.chat-chips{display:flex;flex-wrap:wrap;gap:8px;padding:12px 14px 4px;background:var(--bg-softer);flex:none}
+.chip{min-height:38px;padding:7px 14px;border-radius:999px;border:1.5px solid var(--line);background:#fff;
+  font-size:13.5px;font-weight:700;color:var(--deep);
+  transition:border-color var(--duration-quick) var(--ease-smooth-out),background var(--duration-quick) var(--ease-smooth-out),transform var(--duration-quick) var(--ease-smooth-out)}
+.chip:hover{border-color:var(--leaf);background:var(--bg-soft);transform:translateY(-1px)}
+.chat-form{display:flex;gap:10px;align-items:center;padding:12px 14px calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  background:var(--bg-softer);flex:none}
+.chat-input{flex:1;min-width:0;min-height:50px;padding:12px 18px;border-radius:999px;border:1.5px solid var(--line);
+  font:inherit;font-size:15.5px;background:#fff;color:var(--ink)}
+.chat-input::placeholder{color:#7d9284}
+.chat-input:focus{outline:none;border-color:var(--leaf);box-shadow:0 0 0 3px rgba(23,138,76,.18)}
+.chat-send{width:50px;height:50px;border-radius:50%;border:0;background:var(--deep);color:#fff;display:grid;place-items:center;flex:none;
+  transition:background var(--duration-quick) var(--ease-smooth-out),transform var(--duration-quick) var(--ease-smooth-out)}
+.chat-send:hover{background:var(--leaf-dark);transform:translateY(-1px)}
+.chat-send:active{transform:scale(.94)}
+@media (max-width:600px){
+  .chat-panel{right:0;bottom:0;width:100%;height:100dvh;border:0;border-radius:0;transform:translateY(40px)}
+  .chat-panel.open{transform:none}
+  .chat-head{padding-top:calc(16px + env(safe-area-inset-top,0px))}
+  .bubble{max-width:88%}
+}
 /* modal */
 .modal-back{position:fixed;inset:0;z-index:80;background:rgba(6,30,20,.62);backdrop-filter:blur(4px);display:none;place-items:end center;padding:0}
 .modal-back.open{display:grid}
@@ -463,6 +531,36 @@ footer h4{color:#fff;font-size:14px;letter-spacing:.12em;text-transform:uppercas
   <span>Chat with us</span>
 </a>
 
+<button class="chat-fab" id="chatFab" aria-haspopup="dialog" aria-expanded="false" aria-controls="chatPanel">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01" stroke-width="2.8"/></svg>
+  Ask a question<span class="dot" aria-hidden="true"></span>
+</button>
+
+<div class="chat-panel" id="chatPanel" role="dialog" aria-modal="false" aria-labelledby="chatTitle" aria-hidden="true">
+  <div class="chat-head">
+    <span class="chat-avatar"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8fe0b0" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22V10"/><path d="M12 10C12 5 8.5 2.5 3 2c0 6 3 9 9 8z"/><path d="M12 14c0-5 3.5-7.5 9-8 0 6-3 9-9 8z"/></svg></span>
+    <div>
+      <h3 id="chatTitle">Vestige Assistant</h3>
+      <p>Ask about products, prices or joining</p>
+    </div>
+    <span class="spacer"></span>
+    <a class="chat-icon-btn" href="https://wa.me/233533921397?text=Hello%2C%20I%20have%20a%20question%20about%20Vestige." target="_blank" rel="noopener" aria-label="Chat on WhatsApp instead">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg>
+    </a>
+    <button class="chat-icon-btn" id="chatClose" aria-label="Close chat">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+    </button>
+  </div>
+  <div class="chat-msgs" id="chatMsgs" aria-live="polite"></div>
+  <div class="chat-chips" id="chatChips" aria-label="Quick questions"></div>
+  <form class="chat-form" id="chatForm">
+    <input class="chat-input" id="chatInput" type="text" placeholder="Type your question..." aria-label="Type your question" autocomplete="off" maxlength="300">
+    <button class="chat-send" type="submit" aria-label="Send question">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>
+    </button>
+  </form>
+</div>
+
 <div class="modal-back" id="modalBack" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
   <div class="modal" id="modalBox"></div>
 </div>
@@ -626,6 +724,248 @@ var io = new IntersectionObserver(function(entries){
   entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); } });
 },{threshold:.12});
 document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
+</script>
+<script>
+/* ---------- Vestige Assistant: answers from this site's own content ---------- */
+(function(){
+"use strict";
+var fab=document.getElementById("chatFab"), panel=document.getElementById("chatPanel"),
+    msgs=document.getElementById("chatMsgs"), chipsEl=document.getElementById("chatChips"),
+    form=document.getElementById("chatForm"), input=document.getElementById("chatInput"),
+    closeBtn=document.getElementById("chatClose");
+var greeted=false, busy=false;
+var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var AVA='<span class="msg-ava"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8fe0b0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V10"/><path d="M12 10C12 5 8.5 2.5 3 2c0 6 3 9 9 8z"/><path d="M12 14c0-5 3.5-7.5 9-8 0 6-3 9-9 8z"/></svg></span>';
+var CHIPS=["See products","Prices","How to order","Join the business","Farm products","Training"];
+
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function scrollDown(){msgs.scrollTop=msgs.scrollHeight;}
+function waAction(label,msg,primary){return{label:label,kind:"link",href:waLink(msg),primary:!!primary};}
+function prodAction(p){return{label:"See product",kind:"product",id:p.id};}
+function orderAction(p){return waAction("Order on WhatsApp","Hello, I want to order "+p.name+(p.price?" ("+p.price+")":"")+".",true);}
+
+function addMsg(html,me,actions){
+  var row=document.createElement("div");row.className="msg-row"+(me?" me":"");
+  var act="";
+  if(actions&&actions.length){
+    act='<div class="msg-actions">'+actions.map(function(a){
+      var cls=a.primary?' class="primary"':"";
+      if(a.kind==="link")return '<a'+cls+' href="'+a.href+'" target="_blank" rel="noopener">'+esc(a.label)+"</a>";
+      return "<button"+cls+' data-act="'+a.kind+'" data-val="'+esc(a.id||a.q||"")+'">'+esc(a.label)+"</button>";
+    }).join("")+"</div>";
+  }
+  row.innerHTML=(me?"":AVA)+'<div class="bubble">'+html+act+"</div>";
+  msgs.appendChild(row);scrollDown();
+  return row;
+}
+function renderChips(){
+  chipsEl.innerHTML=CHIPS.map(function(c){return '<button type="button" class="chip" data-chip="'+esc(c)+'">'+esc(c)+"</button>";}).join("");
+}
+renderChips();
+
+function openChat(){
+  panel.classList.add("open");panel.setAttribute("aria-hidden","false");fab.setAttribute("aria-expanded","true");
+  var d=fab.querySelector(".dot");if(d)d.remove();
+  if(!greeted){
+    greeted=true;
+    addMsg("Hello! I am the <b>Vestige Assistant</b>. Ask me about our products, prices, how to order, or how to join the business. You can also tap a question below.");
+  }
+  scrollDown();
+  if(window.innerWidth>600)setTimeout(function(){input.focus();},reduced?0:320);
+}
+function closeChat(){
+  panel.classList.remove("open");panel.setAttribute("aria-hidden","true");fab.setAttribute("aria-expanded","false");
+  fab.focus();
+}
+fab.addEventListener("click",function(){panel.classList.contains("open")?closeChat():openChat();});
+closeBtn.addEventListener("click",closeChat);
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape"&&panel.classList.contains("open")&&!back.classList.contains("open"))closeChat();
+});
+chipsEl.addEventListener("click",function(e){
+  var b=e.target.closest("[data-chip]");if(b)ask(b.dataset.chip);
+});
+msgs.addEventListener("click",function(e){
+  var b=e.target.closest("[data-act]");if(!b)return;
+  if(b.dataset.act==="product"){
+    var p=PRODUCTS.filter(function(x){return x.id===b.dataset.val;})[0];
+    if(p){closeChat();setTimeout(function(){openModal(p);},reduced?0:120);}
+  }else if(b.dataset.act==="filter"){
+    closeChat();setFilter(b.dataset.val);
+    setTimeout(function(){document.getElementById("shop").scrollIntoView({behavior:reduced?"auto":"smooth"});},reduced?0:120);
+  }else if(b.dataset.act==="ask"){
+    ask(b.dataset.val);
+  }
+});
+
+/* ---- understanding the question ---- */
+var ALIASES={
+  cmd:["cmd","prime cmd","mineral drops","mineral","drops","salt lake"],
+  eye:["eye support","eye","vision","sight","marigold","bilberry","lutein"],
+  larg:["l arginine","arginine","heart","blood flow","blood pressure","sachet"],
+  prostate:["prostate","urine","ayusante"],
+  combiotics:["combiotics","multivitamin","probiotic","probiotics","prebiotic","gut","digestion","vitamin capsule"],
+  rice:["rice bran","rice","cooking oil","oil","lite house","frying"],
+  detox:["detox","foot patch","foot","feet","patch"],
+  humic:["agri humic liquid","humic liquid","liquid booster","crop booster"],
+  granules:["granules","granule","humic granules"],
+  agri82:["agri 82","82 nano","nano","spray helper","spray"]
+};
+function norm(s){return " "+String(s).toLowerCase().replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim()+" ";}
+function lev(a,b){
+  if(Math.abs(a.length-b.length)>2)return 9;
+  var prev=[],i,j;for(j=0;j<=b.length;j++)prev[j]=j;
+  for(i=1;i<=a.length;i++){var cur=[i];
+    for(j=1;j<=b.length;j++)cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));
+    prev=cur;}
+  return prev[b.length];
+}
+function findProduct(q,tokens){
+  var best=null,bestScore=0;
+  PRODUCTS.forEach(function(p){
+    var score=0;
+    (ALIASES[p.id]||[]).forEach(function(al){
+      if(q.indexOf(" "+al+" ")>-1)score+=al.indexOf(" ")>-1?14:10;
+      else if(al.indexOf(" ")===-1&&al.length>=5){
+        tokens.forEach(function(t){if(t.length>=5&&lev(t,al)<=2)score+=7;});
+      }
+    });
+    if(score>bestScore){bestScore=score;best=p;}
+  });
+  return bestScore>=7?best:null;
+}
+function has(q,words){
+  for(var i=0;i<words.length;i++)if(q.indexOf(" "+words[i]+" ")>-1||q.indexOf(" "+words[i])>-1&&words[i].length>4&&q.indexOf(words[i])===1)return true;
+  return false;
+}
+function priceLine(p){
+  return p.price?"The price is <b>"+p.price+"</b>.":"For the price, ask us on WhatsApp and we will tell you right away.";
+}
+function listHTML(items){return "<ul>"+items.map(function(i){return "<li>"+esc(i)+"</li>";}).join("")+"</ul>";}
+function catProducts(id){return PRODUCTS.filter(function(p){return p.cat===id;});}
+
+function answer(raw){
+  var q=norm(raw), tokens=q.trim().split(" ");
+  var p=findProduct(q,tokens);
+  var humicBoth=/humic/.test(q)&&!p;
+
+  /* health safety first */
+  if(has(q,["cure","cures","treat","treatment","diabetes","cancer","hiv","asthma","ulcer","pregnant","pregnancy","breastfeeding","sick","disease","medicine","doctor","hospital","pain"])){
+    return{html:"Our health products are <b>food supplements, not medicine</b>. They help support your health as part of a good diet. They do not cure sickness and they do not replace a doctor. If you are pregnant, breastfeeding, taking medicine, or not feeling well, please see your doctor or pharmacist first. You can also ask us on WhatsApp and we will guide you.",
+      actions:[waAction("Ask on WhatsApp","Hello, I have a health question: "+raw,true)]};
+  }
+  /* things the site does not state: be honest */
+  if(has(q,["delivery","deliver","shipping","ship","send to","location","located","where are you","address","pickup","pick up","payment","pay","momo","mobile money","cash","bank"])){
+    return{html:"Good question. I do not have that answer here, and I do not want to guess. Ask us on WhatsApp and we will confirm it for you right away.",
+      actions:[waAction("Ask on WhatsApp","Hello, I have a question: "+raw,true)]};
+  }
+  if(has(q,["human","agent","real person","phone","number","contact","call you","talk to"])){
+    return{html:"You can talk to us on WhatsApp at <b>+233 53 392 1397</b>. Tap the button and your message is ready to send.",
+      actions:[waAction("Chat on WhatsApp","Hello, I have a question about Vestige.",true)]};
+  }
+  /* join / business */
+  if(has(q,["join","business","want to sell","sell vestige","sell products","selling","earn","distributor","member","membership","opportunity","start a business","work with","resell","income"])){
+    return{html:"Yes, you can <b>join the business</b> and sell Vestige products yourself: health, home, personal care and farm products that people use again and again. You do not start alone. You get <b>training and support</b> from us, step by step. Send one message and we explain how joining works and what you need to begin.",
+      actions:[waAction("I want to join","Hello, I want to join the business.",true),{label:"Training",kind:"ask",q:"Training"}]};
+  }
+  /* training */
+  if(has(q,["training","learn","teach","education","educational","member support","support for members","get support","lesson"])){
+    return{html:"Every member gets <b>education support</b>. We teach you:"+listHTML(["What is inside each product and who it helps","How to use each product the right and safe way","How to sell with confidence, in simple words","Support for new members when a customer asks a hard question"]),
+      actions:[waAction("Ask about training","Hello, I want to learn about the Vestige training and support.",true)]};
+  }
+  /* ordering */
+  if(has(q,["order","buy","purchase","get it","how to get","checkout"])){
+    if(p)return{html:"To order <b>"+esc(p.name)+"</b>, tap the button below. WhatsApp opens with the product name already written. Just press send, and we confirm your order with you there. "+priceLine(p),
+      actions:[orderAction(p),prodAction(p)]};
+    return{html:"Ordering is easy:"+listHTML(["Pick a product on this page","Tap Order. WhatsApp opens with the product name already written","Press send. We reply to confirm your order and arrange how you get it"]),
+      actions:[waAction("Order on WhatsApp","Hello, I want to order a Vestige product.",true),{label:"See products",kind:"ask",q:"See products"}]};
+  }
+  /* prices */
+  if(has(q,["price","prices","cost","how much","much","cedis","ghc","gh"])){
+    if(p)return{html:"<b>"+esc(p.name)+"</b>: "+priceLine(p),actions:[orderAction(p),prodAction(p)]};
+    if(humicBoth)return{html:"We have two Agri-Humic products, the Liquid and the Granules. For both prices, ask us on WhatsApp and we will tell you right away.",
+      actions:[waAction("Ask prices on WhatsApp","Hello, what are the prices of Agri-Humic Liquid and Agri-Humic Granules?",true)]};
+    return{html:"<b>Vestige Prime CMD</b> is <b>GH¢300</b>. For every other product, ask us on WhatsApp and we tell you the price right away. We only show a price here when we are sure of it.",
+      actions:[waAction("Ask prices on WhatsApp","Hello, please send me the prices of your products.",true),{label:"See products",kind:"ask",q:"See products"}]};
+  }
+  /* a specific product */
+  if(humicBoth){
+    return{html:"We have two Agri-Humic products. <b>Agri-Humic Liquid</b> is a liquid crop booster in a 500 ml bottle. <b>Agri-Humic Granules</b> is the same soil booster in granule form, mixed into the soil. Which one do you want to know about?",
+      actions:[{label:"The Liquid",kind:"ask",q:"Agri-Humic Liquid"},{label:"The Granules",kind:"ask",q:"Agri-Humic Granules"}]};
+  }
+  if(p){
+    if(has(q,["use","take","apply","drink","mix","dosage","dose","how many","directions","when"])){
+      return{html:"<b>How to use "+esc(p.name)+":</b> "+esc(p.use),actions:[orderAction(p),prodAction(p)]};
+    }
+    if(has(q,["inside","ingredient","ingredients","contain","contains","made of","made from"])){
+      return{html:"<b>What is inside "+esc(p.name)+":</b> "+esc(p.inside),actions:[orderAction(p),prodAction(p)]};
+    }
+    if(has(q,["benefit","benefits","help","helps","good for","does it do","work","works","why"])){
+      return{html:"<b>"+esc(p.name)+"</b> "+esc(p.one.charAt(0).toLowerCase()+p.one.slice(1))+" It helps with:"+listHTML(p.benefits),
+        actions:[orderAction(p),prodAction(p)]};
+    }
+    return{html:"<b>"+esc(p.name)+"</b> ("+esc(catName(p.cat))+"). "+esc(p.one)+" "+priceLine(p),
+      actions:[orderAction(p),prodAction(p),{label:"How to use it",kind:"ask",q:"How do I use "+p.name+"?"}]};
+  }
+  /* farm */
+  if(has(q,["farm","farming","crop","crops","tomato","chilli","yield","trial","trials","soil","harvest","agri","agriculture","fertiliser","fertilizer"])){
+    return{html:"For the farm we have three products:"+listHTML(catProducts("agri").map(function(x){return x.name+": "+x.one;}))+
+      "In company field trials, tomato yield went up <b>+15.9%</b> and green chilli yield went up <b>+21%</b>. Your result depends on your soil, your crop and how you use the product.",
+      actions:[{label:"See farm products",kind:"filter",id:"agri"},waAction("Ask on WhatsApp","Hello, I have a question about the farm products.",true)]};
+  }
+  /* categories */
+  var catMap=[["health",["health","supplement","supplements","vitamins"]],["home",["home","homecare","kitchen"]],["personal",["personal","body care","skin"]]];
+  for(var i=0;i<catMap.length;i++){
+    if(has(q,catMap[i][1])){
+      var id=catMap[i][0];
+      return{html:"Our <b>"+esc(catName(id).toLowerCase())+"</b>:"+listHTML(catProducts(id).map(function(x){return x.name+": "+x.one;})),
+        actions:[{label:"See these products",kind:"filter",id:id}]};
+    }
+  }
+  /* all products */
+  if(has(q,["product","products","what do you sell","catalogue","catalog","shop","see products","what do you have","list","range","ranges"])){
+    return{html:"We have <b>10 products</b> in four ranges:"+listHTML([
+        "Health supplements: Prime CMD, Eye Support, L-Arginine, Prostate Care, Prime Combiotics",
+        "Homecare: Lite House Rice Bran Oil",
+        "Personal care: Detox Foot Patch",
+        "Agri care: Agri-Humic Liquid, Agri-Humic Granules, Agri 82 Nano"])+
+      "Ask me about any one of them, or tap below to see them all.",
+      actions:[{label:"See all products",kind:"filter",id:"all"},{label:"Prices",kind:"ask",q:"Prices"}]};
+  }
+  /* small talk */
+  if(has(q,["hello","hi","hey","good morning","good afternoon","good evening","akwaaba"])){
+    return{html:"Hello, and welcome! Ask me about a product, a price, how to order, or how to join the business.",
+      actions:[{label:"See products",kind:"ask",q:"See products"},{label:"Join the business",kind:"ask",q:"Join the business"}]};
+  }
+  if(has(q,["thank","thanks","medaase"])){
+    return{html:"You are welcome! If you need anything else, ask me here or message us on WhatsApp.",
+      actions:[waAction("Chat on WhatsApp","Hello, I have a question about Vestige.",true)]};
+  }
+  if(has(q,["who are you","your name","are you a robot","are you human"])){
+    return{html:"I am the <b>Vestige Assistant</b>. I answer questions about the products, prices, ordering and joining the business. For anything I cannot answer, I send you to us on WhatsApp.",
+      actions:[waAction("Chat on WhatsApp","Hello, I have a question about Vestige.",true)]};
+  }
+  /* fallback */
+  return{html:"Sorry, I do not have that answer here, and I do not want to guess. Tap below and ask us on WhatsApp. Your question is already written for you.",
+    actions:[waAction("Ask on WhatsApp","Hello, I have a question: "+raw,true),{label:"See products",kind:"ask",q:"See products"}]};
+}
+
+function ask(text){
+  text=String(text||"").trim();if(!text||busy)return;
+  addMsg(esc(text),true);
+  busy=true;
+  var typing=addMsg('<span class="typing"><i></i><i></i><i></i></span>');
+  var reply=answer(text);
+  setTimeout(function(){
+    typing.remove();busy=false;
+    addMsg(reply.html,false,reply.actions);
+  },reduced?60:750);
+}
+form.addEventListener("submit",function(e){
+  e.preventDefault();
+  var v=input.value;input.value="";ask(v);
+});
+})();
 </script>
 </body>
 </html>
